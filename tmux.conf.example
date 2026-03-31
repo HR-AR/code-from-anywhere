@@ -1,0 +1,69 @@
+# tmux configuration for remote AI development
+# Copy to ~/.tmux.conf on your home Mac
+
+# -----------------------------------------------------------
+# Basics
+# -----------------------------------------------------------
+
+# Enable mouse support (scrolling, clicking panes, resizing)
+set -g mouse on
+
+# Longer scrollback buffer (default 2000 is too short for AI sessions)
+set -g history-limit 50000
+
+# Start window numbering at 1 (0 is awkward on keyboards)
+set -g base-index 1
+setw -g pane-base-index 1
+
+# Don't rename windows automatically
+set -g allow-rename off
+
+# Reduce escape key delay (faster vim/editor response)
+set -sg escape-time 10
+
+# Better colors
+set -g default-terminal "screen-256color"
+set -ag terminal-overrides ",xterm-256color:RGB"
+
+# -----------------------------------------------------------
+# Status bar
+# -----------------------------------------------------------
+
+# Show session name and window list
+set -g status-left '[#S] '
+set -g status-left-length 20
+
+# Show hostname and time on right
+set -g status-right ' #H | %H:%M '
+
+# Refresh status every 30 seconds
+set -g status-interval 30
+
+# -----------------------------------------------------------
+# Quality of life
+# -----------------------------------------------------------
+
+# Renumber windows when one is closed (no gaps)
+set -g renumber-windows on
+
+# Activity monitoring (flash status bar when background window has output)
+setw -g monitor-activity on
+set -g visual-activity off
+
+# Increase display time for pane numbers (Ctrl+B Q)
+set -g display-panes-time 2000
+
+# -----------------------------------------------------------
+# SSH resilience
+# -----------------------------------------------------------
+
+# Keep sessions alive even when the SSH connection drops.
+# tmux does this by default, but these settings help with
+# edge cases on flaky mobile connections.
+
+# Increase timeout for detached sessions
+set -g destroy-unattached off
+
+# Don't kill the server when the last session is destroyed
+# (useful if you want tmux always running)
+# set -g exit-empty off

@@ -1,0 +1,36 @@
+# SSH config for connecting to your home Mac via Tailscale
+# Add to ~/.ssh/config on your laptop or use in Termius
+
+Host home-mac
+    # Your Mac's Tailscale IP address (find it in the Tailscale app)
+    HostName 100.x.y.z
+
+    # Your macOS username
+    User your-username
+
+    # Use your SSH key (adjust path if needed)
+    IdentityFile ~/.ssh/id_ed25519
+
+    # Keep the connection alive over flaky networks (mobile, hotel WiFi)
+    # Send a keepalive packet every 30 seconds
+    ServerAliveInterval 30
+
+    # Disconnect after 3 missed keepalives (90 seconds of no response)
+    ServerAliveCountMax 3
+
+    # Enable compression (helps on slow mobile connections)
+    Compression yes
+
+    # Reuse connections (faster subsequent SSH sessions)
+    ControlMaster auto
+    ControlPath ~/.ssh/sockets/%r@%h-%p
+    ControlPersist 600
+
+# After adding this, connect with:
+#   ssh home-mac
+#
+# Then reattach to your tmux session:
+#   tmux attach -t work
+#
+# Note: Create the sockets directory first:
+#   mkdir -p ~/.ssh/sockets
